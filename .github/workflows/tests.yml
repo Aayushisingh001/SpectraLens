@@ -11,6 +11,7 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       - uses: actions/checkout@v4
@@ -28,4 +29,8 @@ jobs:
           npx playwright install --with-deps chromium
 
       - name: Browser tests
-        run: node browser.cjs
+        run: |
+          python3 -m http.server 8000 > server.log 2>&1 &
+          trap 'kill $!' EXIT
+          curl --retry 15 --retry-connrefused --retry-delay 1 --fail http://localhost:8000/
+          node browser.cjs
