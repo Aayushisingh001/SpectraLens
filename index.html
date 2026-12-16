@@ -1,1 +1,170 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#151126"><link rel="manifest" href="manifest.json"><title>SpectraLens</title><style> *{box-sizing:border-box}body{margin:0;background:#151126;color:#eee;font:16px system-ui}main{max-width:1000px;margin:auto;padding:28px}h1{font-size:clamp(40px,8vw,80px);margin:0}section{background:#211b35;padding:24px;border:1px solid #51466c;border-radius:18px;margin:20px 0}label{display:block;margin:12px 0}input[type=range]{width:100%;accent-color:#c5a5ff}button,select,textarea{font:inherit;padding:12px;border-radius:8px;border:1px solid #8979a9;background:#30264b;color:white}button{cursor:pointer;margin:5px}textarea{width:100%}canvas{width:100%;height:150px;background:#080710;border-radius:10px}a{color:#d3baff}.metrics{display:flex;flex-wrap:wrap;gap:24px}.metrics strong{display:block;font-size:25px}.band{height:20px;background:linear-gradient(90deg,#5720ae,blue,cyan,green,yellow,orange,red);border-radius:10px}small{color:#c4b9d7}</style><main><small>08 / PHOTONICS STUDIO</small><h1>SpectraLens</h1><p>Explore the physics of light.</p><section><h2>01 — Wavelength explorer</h2><div class="band"></div><label for="wave">Wavelength (nm)</label><input id="wave" type="range" min="100" max="1500" value="550"><div class="metrics"><div><strong id="nm"></strong>Wavelength</div><div><strong id="freq"></strong>Frequency</div><div><strong id="energy"></strong>Photon energy</div></div><canvas id="light" width="900" height="150" aria-label="Illustrative wave"></canvas><p id="region"></p><small>Wave drawing and visible colours are illustrative, not calibrated optical output.</small></section><section><h2>02 — Emission laboratory</h2><label for="element">Reference element</label><select id="element"><option>Hydrogen</option><option>Sodium</option><option>Helium</option></select><canvas id="spectrum" width="900" height="150" aria-label="Selected emission lines"></canvas><p id="lines"></p><button id="challenge">New identification challenge</button><div id="quiz" hidden><p id="unknown"></p><button data-guess="Hydrogen">Hydrogen</button><button data-guess="Sodium">Sodium</button><button data-guess="Helium">Helium</button><p id="feedback" role="status"></p></div><small>Selected rounded visible emission wavelengths; equal line heights do not represent measured intensities. Reference: <a href="https://physics.nist.gov/asd">NIST Atomic Spectra Database</a>.</small></section><section><h2>03 — Observation journal</h2><label for="prediction">Prediction</label><textarea id="prediction"></textarea><label for="observation">Observation</label><textarea id="observation"></textarea><button id="save">Save entry</button><button id="export">Export JSON</button><p id="status" role="status"></p><div id="entries"></div></section><footer>Educational model • SI constants: exact c, h and elementary charge • <a href="https://physics.nist.gov/cuu/Constants/">NIST constants</a></footer></main><script src="physics.js"></script><script src="app.js"></script></html>
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><meta name="theme-color" content="#151126" /><link
+    rel="manifest"
+    href="manifest.json"
+  /><title>SpectraLens</title
+  ><style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #151126;
+      color: #eee;
+      font: 16px system-ui;
+    }
+    main {
+      max-width: 1000px;
+      margin: auto;
+      padding: 28px;
+    }
+    h1 {
+      font-size: clamp(40px, 8vw, 80px);
+      margin: 0;
+    }
+    section {
+      background: #211b35;
+      padding: 24px;
+      border: 1px solid #51466c;
+      border-radius: 18px;
+      margin: 20px 0;
+    }
+    label {
+      display: block;
+      margin: 12px 0;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: #c5a5ff;
+    }
+    button,
+    select,
+    textarea {
+      font: inherit;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #8979a9;
+      background: #30264b;
+      color: white;
+    }
+    button {
+      cursor: pointer;
+      margin: 5px;
+    }
+    textarea {
+      width: 100%;
+    }
+    canvas {
+      width: 100%;
+      height: 150px;
+      background: #080710;
+      border-radius: 10px;
+    }
+    a {
+      color: #d3baff;
+    }
+    .metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .metrics strong {
+      display: block;
+      font-size: 25px;
+    }
+    .band {
+      height: 20px;
+      background: linear-gradient(
+        90deg,
+        #5720ae,
+        blue,
+        cyan,
+        green,
+        yellow,
+        orange,
+        red
+      );
+      border-radius: 10px;
+    }
+    small {
+      color: #c4b9d7;
+    }
+  </style>
+  <main>
+    <small>08 / PHOTONICS STUDIO</small>
+    <h1>SpectraLens</h1>
+    <p>Explore the physics of light.</p>
+    <section>
+      <h2>01 — Wavelength explorer</h2>
+      <div class="band"></div>
+      <label for="wave">Wavelength (nm)</label
+      ><input id="wave" type="range" min="100" max="1500" value="550" />
+      <div class="metrics">
+        <div><strong id="nm"></strong>Wavelength</div>
+        <div><strong id="freq"></strong>Frequency</div>
+        <div><strong id="energy"></strong>Photon energy</div>
+      </div>
+      <canvas
+        id="light"
+        width="900"
+        height="150"
+        aria-label="Illustrative wave"
+      ></canvas>
+      <p id="region"></p>
+      <small
+        >Wave drawing and visible colours are illustrative, not calibrated
+        optical output.</small
+      >
+    </section>
+    <section>
+      <h2>02 — Emission laboratory</h2>
+      <label for="element">Reference element</label
+      ><select id="element">
+        <option>Hydrogen</option>
+        <option>Sodium</option>
+        <option>Helium</option></select
+      ><canvas
+        id="spectrum"
+        width="900"
+        height="150"
+        aria-label="Selected emission lines"
+      ></canvas>
+      <p id="lines"></p>
+      <button id="challenge">New identification challenge</button>
+      <div id="quiz" hidden>
+        <p id="unknown"></p>
+        <button data-guess="Hydrogen">Hydrogen</button
+        ><button data-guess="Sodium">Sodium</button
+        ><button data-guess="Helium">Helium</button>
+        <p id="feedback" role="status"></p>
+      </div>
+      <small
+        >Selected rounded visible emission wavelengths; equal line heights do
+        not represent measured intensities. Reference:
+        <a href="https://physics.nist.gov/asd">NIST Atomic Spectra Database</a
+        >.</small
+      >
+    </section>
+    <section>
+      <h2>03 — Observation journal</h2>
+      <label for="prediction">Prediction</label
+      ><textarea id="prediction"></textarea
+      ><label for="observation">Observation</label
+      ><textarea id="observation"></textarea
+      ><button id="save">Save entry</button
+      ><button id="export">Export JSON</button>
+      <p id="status" role="status"></p>
+      <div id="entries"></div>
+    </section>
+    <footer>
+      Educational model • SI constants: exact c, h and elementary charge •
+      <a href="https://physics.nist.gov/cuu/Constants/">NIST constants</a>
+    </footer>
+  </main>
+  <script src="physics.js"></script>
+  <script src="app.js"></script>
+</html>
