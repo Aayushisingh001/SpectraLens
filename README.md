@@ -9,3 +9,4 @@ Frequency = c / wavelength; photon energy = h f. Exact SI constants from https:/
 
 ## Tests
 Run `node test.cjs`. Browser checks are configured in GitHub Actions; results must be checked after upload. Enable CodeQL default setup in repository security settings. 
+Automated security analysis is configured through GitHub CodeQL.
