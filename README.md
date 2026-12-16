@@ -1,6 +1,7 @@
 # SpectraLens
 Educational optics and spectroscopy laboratory. Enable GitHub Pages from Settings > Pages > main / root. Open the deployed site in Chrome to install after the service worker loads.
 
+
 Features: wavelength calculations, illustrative waves, selected emission lines, identification quiz, local journal and JSON export. No backend or external runtime dependencies. Offline after initial caching.
 
 ## Scientific scope
